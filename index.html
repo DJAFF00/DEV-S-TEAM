@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Houessou Aimé Manakel Jean-Claude - Portfolio | Dev's Team</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#050505',
+                            card: '#121212',
+                            accent: '#F59E0B', /* Or / Ambre */
+                            accentHover: '#D97706',
+                            text: '#9CA3AF',
+                            grayDark: '#1E1E1E'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .gradient-text {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F59E0B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gradient-border {
+            position: relative;
+        }
+        .gradient-border::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 1.5rem;
+            padding: 1.5px;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.4) 0%, rgba(255, 255, 255, 0.1) 100%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #F59E0B;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-cyber-dark text-white font-sans overflow-x-hidden antialiased">
+
+    <!-- HEADER & NAVIGATION -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-[#050505]/90 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo Dev's Team -->
+            <a href="#" class="flex items-center space-x-3 group">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-cyber-accent to-amber-700 flex items-center justify-center shadow-lg shadow-cyber-accent/25 group-hover:scale-105 transition-all duration-300">
+                    <span class="font-display font-black text-cyber-dark text-lg flex items-center"><i class="fa-solid fa-bolt-lightning"></i></span>
+                </div>
+                <div>
+                    <span class="font-display font-extrabold text-lg tracking-wider text-white">DEV'S <span class="text-cyber-accent">TEAM</span></span>
+                    <p class="text-[9px] text-cyber-text tracking-widest uppercase">Digital Architects</p>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#accueil" class="text-sm font-medium hover:text-cyber-accent transition-colors">Accueil</a>
+                <a href="#propos" class="text-sm font-medium hover:text-cyber-accent transition-colors">À Propos</a>
+                <a href="#competences" class="text-sm font-medium hover:text-cyber-accent transition-colors">Expertise</a>
+                <a href="#projets" class="text-sm font-medium hover:text-cyber-accent transition-colors">Nos Projets</a>
+                <a href="#services" class="text-sm font-medium hover:text-cyber-accent transition-colors">Services</a>
+            </nav>
+
+            <!-- CTA / Contact Info -->
+            <div class="flex items-center space-x-4">
+                <a href="#contact" class="hidden sm:inline-flex bg-gradient-to-r from-cyber-accent to-amber-600 hover:from-cyber-accent hover:to-cyber-accent text-cyber-dark font-extrabold px-6 py-2.5 rounded-full text-sm transition-all duration-300 transform hover:scale-105 shadow-lg shadow-cyber-accent/15">
+                    Me Contacter
+                </a>
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-white hover:text-cyber-accent focus:outline-none">
+                    <i id="menu-icon" class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cyber-dark border-b border-white/5 px-4 pt-2 pb-6 space-y-3">
+            <a href="#accueil" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg hover:bg-white/5 hover:text-cyber-accent transition-all">Accueil</a>
+            <a href="#propos" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg hover:bg-white/5 hover:text-cyber-accent transition-all">À Propos</a>
+            <a href="#competences" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg hover:bg-white/5 hover:text-cyber-accent transition-all">Expertise</a>
+            <a href="#projets" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg hover:bg-white/5 hover:text-cyber-accent transition-all">Nos Projets</a>
+            <a href="#services" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg hover:bg-white/5 hover:text-cyber-accent transition-all">Services</a>
+            <div class="pt-4 border-t border-white/5">
+                <a href="https://wa.me/22990036274" target="_blank" class="w-full text-center bg-cyber-accent text-cyber-dark font-bold py-3 rounded-lg block flex items-center justify-center space-x-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Discuter sur WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="accueil" class="relative min-h-screen flex items-center justify-center pt-24 overflow-hidden">
+        <!-- Glowing background effects -->
+        <div class="absolute top-1/4 right-1/4 w-96 h-96 bg-cyber-accent/10 rounded-full filter blur-3xl opacity-40 animate-pulse"></div>
+        <div class="absolute bottom-1/4 left-1/4 w-96 h-96 bg-amber-600/10 rounded-full filter blur-3xl opacity-30"></div>
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#111111_1px,transparent_1px),linear-gradient(to_bottom,#111111_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-35"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Left text info -->
+            <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                <span class="inline-flex items-center px-4 py-1.5 rounded-full bg-cyber-accent/10 border border-cyber-accent/20 text-cyber-accent text-xs font-semibold tracking-wider uppercase">
+                    <span class="w-2 h-2 bg-cyber-accent rounded-full mr-2 animate-ping"></span> Disponible pour projets innovants
+                </span>
+                
+                <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl xl:text-7xl leading-none tracking-tight">
+                    <span class="text-sm sm:text-lg font-medium text-cyber-text tracking-widest block uppercase mb-4">Houessou Aimé Manakel Jean-Claude</span>
+                    Développeur Full Stack <br>
+                    <span class="gradient-text">&amp; Fondateur de Dev's Team</span>
+                </h1>
+                
+                <p class="text-cyber-text text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                    Sites web modernes, plateformes intelligentes et solutions digitales sur mesure. Nous donnons vie à vos idées avec une expertise technique d'élite et des standards UX premium.
+                </p>
+
+                <!-- Actions -->
+                <div class="flex flex-col sm:flex-row justify-center lg:justify-start items-center gap-4 pt-4">
+                    <a href="#projets" class="w-full sm:w-auto text-center bg-white hover:bg-gray-100 text-cyber-dark font-extrabold px-8 py-4 rounded-full transition-all duration-300 transform hover:scale-105 shadow-xl shadow-white/5 flex items-center justify-center space-x-3">
+                        <i class="fa-solid fa-briefcase"></i>
+                        <span>Voir nos projets</span>
+                    </a>
+                    <a href="#contact" class="w-full sm:w-auto text-center bg-cyber-card hover:bg-white/5 text-white border border-white/10 hover:border-cyber-accent/40 font-bold px-8 py-3.5 rounded-full transition-all duration-300 flex items-center justify-center space-x-3">
+                        <i class="fa-solid fa-envelope text-cyber-accent"></i>
+                        <span>Nous contacter</span>
+                    </a>
+                </div>
+
+                <!-- Fast Facts Counters -->
+                <div class="grid grid-cols-3 gap-6 pt-10 border-t border-white/5 max-w-md mx-auto lg:mx-0">
+                    <div>
+                        <div class="text-2xl sm:text-3xl font-bold text-white">+10</div>
+                        <div class="text-xs text-cyber-text mt-0.5">Projets livrés</div>
+                    </div>
+                    <div class="border-x border-white/5 px-4">
+                        <div class="text-2xl sm:text-3xl font-bold text-cyber-accent">100%</div>
+                        <div class="text-xs text-cyber-text mt-0.5">Sur-mesure</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl sm:text-3xl font-bold text-white">24/7</div>
+                        <div class="text-xs text-cyber-text mt-0.5">Support & Suivi</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Interactive Graphic / Code Showcase -->
+            <div class="lg:col-span-5 hidden lg:block">
+                <div class="bg-cyber-card rounded-2xl border border-white/10 shadow-2xl overflow-hidden shadow-black/80 transform rotate-1 hover:rotate-0 transition-all duration-500">
+                    <!-- Terminal Header -->
+                    <div class="bg-[#181818] px-4 py-3 border-b border-white/5 flex items-center justify-between">
+                        <div class="flex space-x-1.5">
+                            <span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span>
+                            <span class="w-3 h-3 rounded-full bg-yellow-500 inline-block"></span>
+                            <span class="w-3 h-3 rounded-full bg-green-500 inline-block"></span>
+                        </div>
+                        <span class="text-xs text-cyber-text font-mono">aime_houessou_manifesto.py</span>
+                        <div class="w-10"></div>
+                    </div>
+                    <!-- Terminal Body -->
+                    <div class="p-6 font-mono text-xs leading-relaxed text-gray-400">
+                        <p class="text-blue-400"><span class="text-amber-500">class</span> <span class="text-white">DevsTeamFounder</span>:</p>
+                        <p class="pl-4">name = <span class="text-emerald-400">"Houessou Aimé Manakel Jean-Claude"</span></p>
+                        <p class="pl-4">role = <span class="text-emerald-400">"Full Stack Web Developer & Lead Designer"</span></p>
+                        <p class="pl-4">mission = <span class="text-emerald-400">"Accompagner la transformation digitale"</span></p>
+                        <p class="pl-4">location = <span class="text-emerald-400">"Cotonou, Bénin"</span></p>
+                        <p class="pl-4">stack = [<span class="text-emerald-400">"HTML/CSS/JS"</span>, <span class="text-emerald-400">"PHP/MySQL"</span>, <span class="text-emerald-400">"Flask/Python"</span>, <span class="text-emerald-400">"Kkiapay"</span>]</p>
+                        
+                        <p class="mt-4 text-purple-400">    def <span class="text-blue-400">deploy_project</span>(self, client_idea):</p>
+                        <p class="pl-8 text-gray-500"># Analyser les besoins & dessiner l'UX</p>
+                        <p class="pl-8">solution = <span class="text-white">create_high_converting_system(client_idea)</span></p>
+                        <p class="pl-8">solution.integrate_whatsapp_checkout()</p>
+                        <p class="pl-8">solution.ensure_mobile_responsiveness()</p>
+                        <p class="pl-8"><span class="text-purple-400">return</span> solution.deploy_to_production()</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="propos" class="py-24 bg-cyber-card/40 border-y border-white/5 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Graphic Representation / Portrait Frame -->
+                <div class="space-y-4">
+                    <div class="relative rounded-2xl overflow-hidden border border-white/5 shadow-2xl aspect-video bg-neutral-900 flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=1000" 
+                             alt="Dev's Team Collaboration" 
+                             class="w-full h-full object-cover absolute inset-0 opacity-40">
+                        <div class="absolute inset-0 bg-gradient-to-t from-cyber-dark via-transparent to-transparent"></div>
+                        <div class="relative z-10 text-center p-6 space-y-2">
+                            <div class="text-cyber-accent text-3xl mb-2"><i class="fa-solid fa-users-gear"></i></div>
+                            <h4 class="font-display font-bold text-lg text-white">Innovation Collective</h4>
+                            <p class="text-xs text-cyber-text max-w-sm mx-auto">Une équipe pluridisciplinaire d'artisans du web à votre écoute pour concevoir le futur.</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-cyber-card p-6 rounded-2xl border border-white/5">
+                            <i class="fa-solid fa-code text-cyber-accent text-2xl mb-3"></i>
+                            <h4 class="font-bold text-white mb-1">Code Élite</h4>
+                            <p class="text-xs text-cyber-text">Respect rigoureux des standards de performance et de sécurité.</p>
+                        </div>
+                        <div class="bg-cyber-card p-6 rounded-2xl border border-white/5">
+                            <i class="fa-solid fa-mobile-screen text-amber-500 text-2xl mb-3"></i>
+                            <h4 class="font-bold text-white mb-1">Mobile-First</h4>
+                            <p class="text-xs text-cyber-text">Expériences totalement optimisées sur smartphones pour le réseau local béninois.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Description Text Column -->
+                <div class="space-y-6">
+                    <span class="text-cyber-accent font-bold text-xs tracking-widest uppercase block">Présentation de Dev's Team</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">Faire décoller votre présence numérique avec excellence</h2>
+                    <div class="w-16 h-1 bg-gradient-to-r from-cyber-accent to-amber-600 rounded-full"></div>
+                    
+                    <p class="text-cyber-text leading-relaxed">
+                        <strong class="text-white font-semibold">Dev's Team</strong> est un collectif spécialisé dans le développement web, la création de solutions digitales de pointe et l’accompagnement numérique des entreprises.
+                    </p>
+                    <p class="text-cyber-text leading-relaxed">
+                        Fondée par <strong class="text-white">Houessou Aimé Manakel Jean-Claude</strong>, développeur full stack passionné et visionnaire, notre équipe conçoit des plateformes complètes, interactives et taillées sur-mesure pour s'adapter à votre réalité commerciale.
+                    </p>
+
+                    <!-- Bullet Points lists of interventions -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm pt-2">
+                        <div class="flex items-center space-x-2.5">
+                            <span class="text-cyber-accent"><i class="fa-solid fa-circle-check"></i></span>
+                            <span class="text-white font-medium">Développement de sites pros</span>
+                        </div>
+                        <div class="flex items-center space-x-2.5">
+                            <span class="text-cyber-accent"><i class="fa-solid fa-circle-check"></i></span>
+                            <span class="text-white font-medium">E-commerce &amp; Paniers WhatsApp</span>
+                        </div>
+                        <div class="flex items-center space-x-2.5">
+                            <span class="text-cyber-accent"><i class="fa-solid fa-circle-check"></i></span>
+                            <span class="text-white font-medium">Interfaces Admin &amp; Dashboards</span>
+                        </div>
+                        <div class="flex items-center space-x-2.5">
+                            <span class="text-cyber-accent"><i class="fa-solid fa-circle-check"></i></span>
+                            <span class="text-white font-medium">Intégration Mobile Money (Kkiapay)</span>
+                        </div>
+                        <div class="flex items-center space-x-2.5">
+                            <span class="text-cyber-accent"><i class="fa-solid fa-circle-check"></i></span>
+                            <span class="text-white font-medium">Power Apps &amp; Dataverse</span>
+                        </div>
+                        <div class="flex items-center space-x-2.5">
+                            <span class="text-cyber-accent"><i class="fa-solid fa-circle-check"></i></span>
+                            <span class="text-white font-medium">UI/UX Design d'avant-garde</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERTISE & COMPETENCES SECTION -->
+    <section id="competences" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-cyber-accent font-bold text-xs tracking-widest uppercase block">Notre Boîte à Outils</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">Une panoplie technologique polyvalente</h2>
+                <div class="w-16 h-1 bg-gradient-to-r from-cyber-accent to-amber-600 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1: Dev Web -->
+                <div class="bg-cyber-card p-8 rounded-2xl border border-white/5 hover:border-cyber-accent/20 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-cyber-accent/10 flex items-center justify-center text-cyber-accent text-xl mb-6 group-hover:bg-cyber-accent group-hover:text-cyber-dark transition-all duration-300">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <h3 class="font-display font-semibold text-xl text-white mb-4">Développement Web</h3>
+                    <ul class="space-y-3.5 text-sm text-cyber-text">
+                        <li class="flex items-center justify-between">
+                            <span>HTML5 / CSS3</span>
+                            <span class="text-xs bg-white/5 px-2 py-1 rounded text-white">Expert</span>
+                        </li>
+                        <li class="flex items-center justify-between">
+                            <span>Bootstrap &amp; Tailwind CSS</span>
+                            <span class="text-xs bg-white/5 px-2 py-1 rounded text-white">Expert</span>
+                        </li>
+                        <li class="flex items-center justify-between">
+                            <span>JavaScript ES6</span>
+                            <span class="text-xs bg-white/5 px-2 py-1 rounded text-white">Avancé</span>
+                        </li>
+                        <li class="flex items-center justify-between">
+                            <span>PHP &amp; MySQL</span>
+                            <span class="text-xs bg-white/5 px-2 py-1 rounded text-white">Avancé</span>
+                        </li>
+                        <li class="flex items-center justify-between">
+                            <span>Python / Flask</span>
+                            <span class="text-xs bg-white/5 px-2 py-1 rounded text-white">Maîtrisé</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card 2: Tools & Payment Systems -->
+                <div class="bg-cyber-card p-8 rounded-2xl border border-white/5 hover:border-cyber-accent/20 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-amber-600/10 flex items-center justify-center text-amber-500 text-xl mb-6 group-hover:bg-amber-500 group-hover:text-cyber-dark transition-all duration-300">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <h3 class="font-display font-semibold text-xl text-white mb-4">Outils &amp; Intégration</h3>
+                    <ul class="space-y-3.5 text-sm text-cyber-text">
+                        <li class="flex items-center justify-between">
+                            <span>Git / GitHub</span>
+                            <span class="text-xs bg-white/5 px-2 py-1 rounded text-white">Collaboratif</span>
+                        </li>
+                        <li class="flex items-center justify-between">
+                            <span>Kkiapay API</span>
+                            <span class="text-xs bg-white/5 px-2 py-1 rounded text-white">Momo Intégration</span>
+                        </li>
+                        <li class="flex items-center justify-between">
+                            <span>Responsive Design</span>
+                            <span class="text-xs bg-white/5 px-2 py-1 rounded text-white">Mobile-First</span>
+                        </li>
+                        <li class="flex items-center justify-between">
+                            <span>APIs Rest &amp; JSON</span>
+                            <span class="text-xs bg-white/5 px-2 py-1 rounded text-white">Avancé</span>
+                        </li>
+                        <li class="flex items-center justify-between">
+                            <span>Power Apps &amp; Dataverse</span>
+                            <span class="text-xs bg-white/5 px-2 py-1 rounded text-white">Microsoft LowCode</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card 3: Others / Media design -->
+                <div class="bg-cyber-card p-8 rounded-2xl border border-white/5 hover:border-cyber-accent/20 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-cyber-accent/10 flex items-center justify-center text-cyber-accent text-xl mb-6 group-hover:bg-cyber-accent group-hover:text-cyber-dark transition-all duration-300">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3 class="font-display font-semibold text-xl text-white mb-4">Autres Compétences</h3>
+                    <ul class="space-y-3.5 text-sm text-cyber-text">
+                        <li class="flex items-center justify-between">
+                            <span>Design Graphique (Figma)</span>
+                            <span class="text-xs bg-white/5 px-2 py-1 rounded text-white">Créatif</span>
+                        </li>
+                        <li class="flex items-center justify-between">
+                            <span>Montage Vidéo</span>
+                            <span class="text-xs bg-white/5 px-2 py-1 rounded text-white">Pro</span>
+                        </li>
+                        <li class="flex items-center justify-between">
+                            <span>Assistance Académique</span>
+                            <span class="text-xs bg-white/5 px-2 py-1 rounded text-white">Experts</span>
+                        </li>
+                        <li class="flex items-center justify-between">
+                            <span>Création de Contenu</span>
+                            <span class="text-xs bg-white/5 px-2 py-1 rounded text-white">Stratégique</span>
+                        </li>
+                        <li class="flex items-center justify-between">
+                            <span>Assistance Informatique</span>
+                            <span class="text-xs bg-white/5 px-2 py-1 rounded text-white">Support</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO / PROJETS REALISES -->
+    <section id="projets" class="py-24 bg-cyber-card/30 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-cyber-accent font-bold text-xs tracking-widest uppercase block">Études de Cas Réels</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">Nos Réalisations Marquantes</h2>
+                <div class="w-16 h-1 bg-gradient-to-r from-cyber-accent to-amber-600 mx-auto rounded-full"></div>
+                <p class="text-cyber-text text-sm">Découvrez un condensé des systèmes fonctionnels et des applications conçues pour booster l'activité de nos partenaires.</p>
+            </div>
+
+            <!-- Projects Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Project 1: Streaming video -->
+                <div class="bg-cyber-card rounded-2xl overflow-hidden border border-white/5 group hover:border-cyber-accent/30 transition-all duration-300 flex flex-col">
+                    <div class="relative overflow-hidden aspect-video bg-neutral-900">
+                        <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&q=80&w=600" 
+                             alt="Streaming Video Panel" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 right-4 bg-cyber-accent text-cyber-dark text-[10px] font-black tracking-widest uppercase px-3 py-1 rounded-full">
+                            SAAS / MEDIA
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                            <h3 class="font-display font-bold text-lg text-white group-hover:text-cyber-accent transition-colors">Plateforme de Streaming Vidéo</h3>
+                            <p class="text-xs text-cyber-text leading-relaxed">
+                                Site de diffusion de contenus multimédia équipé d'un dashboard administrateur sophistiqué permettant la publication et le classement rapide de vidéos à l'aide d'un lecteur dynamique.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <span class="px-2.5 py-1 bg-white/5 rounded text-[10px] text-white">PHP</span>
+                            <span class="px-2.5 py-1 bg-white/5 rounded text-[10px] text-white">MySQL</span>
+                            <span class="px-2.5 py-1 bg-white/5 rounded text-[10px] text-white">Bootstrap</span>
+                            <span class="px-2.5 py-1 bg-white/5 rounded text-[10px] text-white">Lecteur JS</span>
+                        </div>
+                        <button onclick="openProjectDetails('stream')" class="w-full text-center bg-white/5 hover:bg-cyber-accent hover:text-cyber-dark text-white text-xs font-bold py-2.5 rounded-lg transition-all">
+                            Voir détails &amp; fonctionnalités
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 2: Portail captif Wifi -->
+                <div class="bg-cyber-card rounded-2xl overflow-hidden border border-white/5 group hover:border-cyber-accent/30 transition-all duration-300 flex flex-col">
+                    <div class="relative overflow-hidden aspect-video bg-neutral-900">
+                        <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&q=80&w=600" 
+                             alt="Captive wifi portal" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 right-4 bg-amber-600 text-white text-[10px] font-black tracking-widest uppercase px-3 py-1 rounded-full">
+                            CYBER / RÉSEAU
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                            <h3 class="font-display font-bold text-lg text-white group-hover:text-cyber-accent transition-colors">Portail Captif pour Cybercafé</h3>
+                            <p class="text-xs text-cyber-text leading-relaxed">
+                                Système d'accès Wi-Fi sécurisé par génération automatique de codes d'accès temporaires après paiement Mobile Money automatisé avec l'API Kkiapay.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <span class="px-2.5 py-1 bg-white/5 rounded text-[10px] text-white">Kkiapay API</span>
+                            <span class="px-2.5 py-1 bg-white/5 rounded text-[10px] text-white">HTML/CSS</span>
+                            <span class="px-2.5 py-1 bg-white/5 rounded text-[10px] text-white">PHP</span>
+                            <span class="px-2.5 py-1 bg-white/5 rounded text-[10px] text-white">Dashboard Admin</span>
+                        </div>
+                        <button onclick="openProjectDetails('captive')" class="w-full text-center bg-white/5 hover:bg-cyber-accent hover:text-cyber-dark text-white text-xs font-bold py-2.5 rounded-lg transition-all">
+                            Voir détails &amp; fonctionnalités
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 3: E-commerce WhatsApp -->
+                <div class="bg-cyber-card rounded-2xl overflow-hidden border border-white/5 group hover:border-cyber-accent/30 transition-all duration-300 flex flex-col">
+                    <div class="relative overflow-hidden aspect-video bg-neutral-900">
+                        <img src="https://images.unsplash.com/photo-1511556532299-8f662fc26c06?auto=format&fit=crop&q=80&w=600" 
+                             alt="E-commerce Showcase" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 right-4 bg-emerald-500 text-cyber-dark text-[10px] font-black tracking-widest uppercase px-3 py-1 rounded-full">
+                            E-COMMERCE
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                            <h3 class="font-display font-bold text-lg text-white group-hover:text-cyber-accent transition-colors">E-Commerce intelligent &amp; WhatsApp</h3>
+                            <p class="text-xs text-cyber-text leading-relaxed">
+                                Boutique en ligne fluide de vente d'articles locaux avec panier dynamique, gestion des variations de stocks et finalisation rapide de commande sur WhatsApp.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <span class="px-2.5 py-1 bg-white/5 rounded text-[10px] text-white">JavaScript ES6</span>
+                            <span class="px-2.5 py-1 bg-white/5 rounded text-[10px] text-white">Tailwind CSS</span>
+                            <span class="px-2.5 py-1 bg-white/5 rounded text-[10px] text-white">WhatsApp API</span>
+                            <span class="px-2.5 py-1 bg-white/5 rounded text-[10px] text-white">Mobile-Ready</span>
+                        </div>
+                        <button onclick="openProjectDetails('ecom')" class="w-full text-center bg-white/5 hover:bg-cyber-accent hover:text-cyber-dark text-white text-xs font-bold py-2.5 rounded-lg transition-all">
+                            Voir détails &amp; fonctionnalités
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 4: Vitrine Mapcom -->
+                <div class="bg-cyber-card rounded-2xl overflow-hidden border border-white/5 group hover:border-cyber-accent/30 transition-all duration-300 flex flex-col">
+                    <div class="relative overflow-hidden aspect-video bg-neutral-900">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=600" 
+                             alt="Company Vitrine Showcase" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 right-4 bg-sky-500 text-white text-[10px] font-black tracking-widest uppercase px-3 py-1 rounded-full">
+                            ENTREPRISE
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                            <h3 class="font-display font-bold text-lg text-white group-hover:text-cyber-accent transition-colors">Site d'Entreprise : MAPCOM TECHNOLOGIE</h3>
+                            <p class="text-xs text-cyber-text leading-relaxed">
+                                Site corporate et plateforme de vitrine d'élite présentant les services de support technique, formations de pointes et activités d'ingénierie d'une entreprise phare béninoise.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <span class="px-2.5 py-1 bg-white/5 rounded text-[10px] text-white">HTML5</span>
+                            <span class="px-2.5 py-1 bg-white/5 rounded text-[10px] text-white">Tailwind CSS</span>
+                            <span class="px-2.5 py-1 bg-white/5 rounded text-[10px] text-white">SEO optimisé</span>
+                            <span class="px-2.5 py-1 bg-white/5 rounded text-[10px] text-white">Interactivité</span>
+                        </div>
+                        <button onclick="openProjectDetails('mapcom')" class="w-full text-center bg-white/5 hover:bg-cyber-accent hover:text-cyber-dark text-white text-xs font-bold py-2.5 rounded-lg transition-all">
+                            Voir détails &amp; fonctionnalités
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 5: Academic Assistance -->
+                <div class="bg-cyber-card rounded-2xl overflow-hidden border border-white/5 group hover:border-cyber-accent/30 transition-all duration-300 flex flex-col">
+                    <div class="relative overflow-hidden aspect-video bg-neutral-900">
+                        <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&q=80&w=600" 
+                             alt="Academic Portal Showcase" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 right-4 bg-purple-500 text-white text-[10px] font-black tracking-widest uppercase px-3 py-1 rounded-full">
+                            ACADÉMIQUE / ETUDES
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                            <h3 class="font-display font-bold text-lg text-white group-hover:text-cyber-accent transition-colors">Plateforme d'Assistance Académique</h3>
+                            <p class="text-xs text-cyber-text leading-relaxed">
+                                Espace de mise en relation permettant aux étudiants ou chercheurs de soumettre des problématiques spécifiques et d'obtenir des corrections ou l'assistance d'experts qualifiés.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <span class="px-2.5 py-1 bg-white/5 rounded text-[10px] text-white">PHP</span>
+                            <span class="px-2.5 py-1 bg-white/5 rounded text-[10px] text-white">MySQL</span>
+                            <span class="px-2.5 py-1 bg-white/5 rounded text-[10px] text-white">Messagerie</span>
+                            <span class="px-2.5 py-1 bg-white/5 rounded text-[10px] text-white">Responsive design</span>
+                        </div>
+                        <button onclick="openProjectDetails('academic')" class="w-full text-center bg-white/5 hover:bg-cyber-accent hover:text-cyber-dark text-white text-xs font-bold py-2.5 rounded-lg transition-all">
+                            Voir détails &amp; fonctionnalités
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 6: Power Apps & Dataverse -->
+                <div class="bg-cyber-card rounded-2xl overflow-hidden border border-white/5 group hover:border-cyber-accent/30 transition-all duration-300 flex flex-col">
+                    <div class="relative overflow-hidden aspect-video bg-neutral-900">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=600" 
+                             alt="Enterprise PowerPlatform Showcase" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 right-4 bg-blue-600 text-white text-[10px] font-black tracking-widest uppercase px-3 py-1 rounded-full">
+                            ENTERPRISE LOW-CODE
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                            <h3 class="font-display font-bold text-lg text-white group-hover:text-cyber-accent transition-colors">Power Apps &amp; Dataverse Solutions</h3>
+                            <p class="text-xs text-cyber-text leading-relaxed">
+                                Intégration de solutions pour la gestion des données internes, la création d'interfaces automatisées pour la collecte des informations en temps réel au sein des organisations.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <span class="px-2.5 py-1 bg-white/5 rounded text-[10px] text-white">Power Apps</span>
+                            <span class="px-2.5 py-1 bg-white/5 rounded text-[10px] text-white">Dataverse</span>
+                            <span class="px-2.5 py-1 bg-white/5 rounded text-[10px] text-white">Power Automate</span>
+                            <span class="px-2.5 py-1 bg-white/5 rounded text-[10px] text-white">Sécurité AD</span>
+                        </div>
+                        <button onclick="openProjectDetails('power')" class="w-full text-center bg-white/5 hover:bg-cyber-accent hover:text-cyber-dark text-white text-xs font-bold py-2.5 rounded-lg transition-all">
+                            Voir détails &amp; fonctionnalités
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES OFFERS -->
+    <section id="services" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-cyber-accent font-bold text-xs tracking-widest uppercase block">Nos Offres de Services</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">Des Solutions Adaptées à Vos Défis</h2>
+                <div class="w-16 h-1 bg-gradient-to-r from-cyber-accent to-amber-600 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- S1: Sites vitrines -->
+                <div class="bg-cyber-card p-6 rounded-2xl border border-white/5 hover:border-cyber-accent/20 hover:scale-[1.02] transition-all duration-300">
+                    <span class="text-cyber-accent text-3xl block mb-4"><i class="fa-solid fa-desktop"></i></span>
+                    <h3 class="font-display font-semibold text-lg text-white mb-2">Création de sites vitrines</h3>
+                    <p class="text-xs text-cyber-text leading-relaxed">Conception de plateformes de présentation chics, responsives, avec un référencement optimal sur Google.</p>
+                </div>
+                <!-- S2: E-commerce -->
+                <div class="bg-cyber-card p-6 rounded-2xl border border-white/5 hover:border-cyber-accent/20 hover:scale-[1.02] transition-all duration-300">
+                    <span class="text-cyber-accent text-3xl block mb-4"><i class="fa-solid fa-cart-shopping"></i></span>
+                    <h3 class="font-display font-semibold text-lg text-white mb-2">Sites e-commerce d'élite</h3>
+                    <p class="text-xs text-cyber-text leading-relaxed">Boutiques en ligne optimisées pour la vente directe, avec tunnel WhatsApp ou panier d'achat classique.</p>
+                </div>
+                <!-- S3: Dev sur mesure -->
+                <div class="bg-cyber-card p-6 rounded-2xl border border-white/5 hover:border-cyber-accent/20 hover:scale-[1.02] transition-all duration-300">
+                    <span class="text-cyber-accent text-3xl block mb-4"><i class="fa-solid fa-code"></i></span>
+                    <h3 class="font-display font-semibold text-lg text-white mb-2">Développement sur mesure</h3>
+                    <p class="text-xs text-cyber-text leading-relaxed">Conception d'architectures d'applications complexes, de portails captifs ou de systèmes de gestion interne.</p>
+                </div>
+                <!-- S4: Paiement -->
+                <div class="bg-cyber-card p-6 rounded-2xl border border-white/5 hover:border-cyber-accent/20 hover:scale-[1.02] transition-all duration-300">
+                    <span class="text-cyber-accent text-3xl block mb-4"><i class="fa-solid fa-credit-card"></i></span>
+                    <h3 class="font-display font-semibold text-lg text-white mb-2">Intégration paiement en ligne</h3>
+                    <p class="text-xs text-cyber-text leading-relaxed">Paiements sécurisés par Mobile Money (MTN, Moov, Wave) et cartes bancaires via Kkiapay, FedaPay ou direct API.</p>
+                </div>
+                <!-- S5: Refonte -->
+                <div class="bg-cyber-card p-6 rounded-2xl border border-white/5 hover:border-cyber-accent/20 hover:scale-[1.02] transition-all duration-300">
+                    <span class="text-cyber-accent text-3xl block mb-4"><i class="fa-solid fa-arrow-rotate-left"></i></span>
+                    <h3 class="font-display font-semibold text-lg text-white mb-2">Refonte de sites existants</h3>
+                    <p class="text-xs text-cyber-text leading-relaxed">Modernisation des interfaces vieillissantes pour des performances d'affichage ultra-rapides et mobiles.</p>
+                </div>
+                <!-- S6: Maintenance -->
+                <div class="bg-cyber-card p-6 rounded-2xl border border-white/5 hover:border-cyber-accent/20 hover:scale-[1.02] transition-all duration-300">
+                    <span class="text-cyber-accent text-3xl block mb-4"><i class="fa-solid fa-wrench"></i></span>
+                    <h3 class="font-display font-semibold text-lg text-white mb-2">Maintenance web &amp; sécurité</h3>
+                    <p class="text-xs text-cyber-text leading-relaxed">Suivi régulier, sauvegardes automatiques de vos bases de données et correctifs de sécurité en continu.</p>
+                </div>
+                <!-- S7: UI/UX -->
+                <div class="bg-cyber-card p-6 rounded-2xl border border-white/5 hover:border-cyber-accent/20 hover:scale-[1.02] transition-all duration-300">
+                    <span class="text-cyber-accent text-3xl block mb-4"><i class="fa-solid fa-bezier-curve"></i></span>
+                    <h3 class="font-display font-semibold text-lg text-white mb-2">UI/UX Design</h3>
+                    <p class="text-xs text-cyber-text leading-relaxed">Création de maquettes uniques de parcours utilisateur élégants, pensés pour la conversion client.</p>
+                </div>
+                <!-- S8: Video -->
+                <div class="bg-cyber-card p-6 rounded-2xl border border-white/5 hover:border-cyber-accent/20 hover:scale-[1.02] transition-all duration-300">
+                    <span class="text-cyber-accent text-3xl block mb-4"><i class="fa-solid fa-video"></i></span>
+                    <h3 class="font-display font-semibold text-lg text-white mb-2">Montage vidéo &amp; Contenu</h3>
+                    <p class="text-xs text-cyber-text leading-relaxed">Création de tutoriels d'utilisation, vidéos d'entreprises, de promotion ou publicités engageantes pour réseaux sociaux.</p>
+                </div>
+                <!-- S9: Portfolios -->
+                <div class="bg-cyber-card p-6 rounded-2xl border border-white/5 hover:border-cyber-accent/20 hover:scale-[1.02] transition-all duration-300">
+                    <span class="text-cyber-accent text-3xl block mb-4"><i class="fa-solid fa-id-card"></i></span>
+                    <h3 class="font-display font-semibold text-lg text-white mb-2">Portfolios professionnels</h3>
+                    <p class="text-xs text-cyber-text leading-relaxed">Création de cartes d'identité numériques interactives pour les professionnels souhaitant exposer leurs travaux.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="py-24 bg-cyber-card/40 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Text elements -->
+                <div class="space-y-6">
+                    <span class="text-cyber-accent font-bold text-xs tracking-widest uppercase block">La Différence Dev's Team</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">Pourquoi nous faire confiance ?</h2>
+                    <div class="w-16 h-1 bg-gradient-to-r from-cyber-accent to-amber-600 rounded-full"></div>
+                    <p class="text-cyber-text text-sm leading-relaxed">
+                        Chaque site et plateforme conçus par notre équipe ne se contente pas d'être beau en apparence. Ils sont optimisés selon les problématiques réelles des réseaux africains pour garantir une vitesse exemplaire tout en convertissant vos visiteurs en acheteurs confirmés.
+                    </p>
+                    <p class="text-cyber-text text-sm leading-relaxed">
+                        Que vous soyez un restaurateur à Fidjrossè ou une entreprise technologique de Cotonou, nous garantissons un déploiement fluide et rigoureux de vos projets digitaux.
+                    </p>
+                </div>
+
+                <!-- Check guarantees grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <!-- Point A -->
+                    <div class="flex items-start space-x-3 bg-cyber-card p-5 rounded-xl border border-white/5">
+                        <span class="text-cyber-accent text-xl mt-0.5"><i class="fa-solid fa-circle-check"></i></span>
+                        <div>
+                            <h4 class="font-bold text-white text-sm">Sites modernes &amp; responsives</h4>
+                            <p class="text-[11px] text-cyber-text mt-1">S'adapte magnifiquement sur téléphones, tablettes et ordinateurs de toutes marques.</p>
+                        </div>
+                    </div>
+                    <!-- Point B -->
+                    <div class="flex items-start space-x-3 bg-cyber-card p-5 rounded-xl border border-white/5">
+                        <span class="text-cyber-accent text-xl mt-0.5"><i class="fa-solid fa-circle-check"></i></span>
+                        <div>
+                            <h4 class="font-bold text-white text-sm">Solutions adaptées</h4>
+                            <p class="text-[11px] text-cyber-text mt-1">Pas de thèmes pré-fabriqués inutiles. Chaque ligne de code répond à votre cahier des charges.</p>
+                        </div>
+                    </div>
+                    <!-- Point C -->
+                    <div class="flex items-start space-x-3 bg-cyber-card p-5 rounded-xl border border-white/5">
+                        <span class="text-cyber-accent text-xl mt-0.5"><i class="fa-solid fa-circle-check"></i></span>
+                        <div>
+                            <h4 class="font-bold text-white text-sm">Développement sécurisé</h4>
+                            <p class="text-[11px] text-cyber-text mt-1">Protection contre les injections SQL, les failles XSS et les connexions non sécurisées.</p>
+                        </div>
+                    </div>
+                    <!-- Point D -->
+                    <div class="flex items-start space-x-3 bg-cyber-card p-5 rounded-xl border border-white/5">
+                        <span class="text-cyber-accent text-xl mt-0.5"><i class="fa-solid fa-circle-check"></i></span>
+                        <div>
+                            <h4 class="font-bold text-white text-sm">Support &amp; Assistance</h4>
+                            <p class="text-[11px] text-cyber-text mt-1">Toujours disponibles à Cotonou pour faire évoluer votre projet ou régler un imprévu de réseau.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-cyber-accent font-bold text-xs tracking-widest uppercase block">Avis de nos partenaires</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">Ce qu'ils disent de nous</h2>
+                <div class="w-16 h-1 bg-gradient-to-r from-cyber-accent to-amber-600 mx-auto rounded-full"></div>
+            </div>
+
+            <!-- Cards layout -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="bg-cyber-card p-8 rounded-2xl border border-white/5 relative">
+                    <span class="absolute top-6 right-8 text-6xl text-white/5 font-display">“</span>
+                    <p class="text-sm text-cyber-text leading-relaxed relative z-10 italic">
+                        "L'équipe de Dev's Team a fait preuve d'un professionnalisme hors pair pour concevoir notre système de commande par WhatsApp. Non seulement nos ventes ont augmenté, mais le parcours utilisateur est fluide et rapide. Travail remarquable !"
+                    </p>
+                    <div class="mt-6 flex items-center space-x-4">
+                        <div class="w-10 h-10 bg-cyber-accent rounded-full flex items-center justify-center font-bold text-cyber-dark text-sm">
+                            C
+                        </div>
+                        <div>
+                            <h4 class="text-white text-xs font-bold font-display">Client Satisfait</h4>
+                            <p class="text-[10px] text-cyber-accent">Restaurateur, Cotonou Fidjrossè</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-cyber-card p-8 rounded-2xl border border-white/5 relative">
+                    <span class="absolute top-6 right-8 text-6xl text-white/5 font-display">“</span>
+                    <p class="text-sm text-cyber-text leading-relaxed relative z-10 italic">
+                        "En tant qu'entrepreneur, je cherchais une solution pour intégrer facilement les paiements mobiles (MTN Moov) à ma plateforme d'assistance. Houessou Aimé Jean-Claude a parfaitement compris mes problématiques et la mise en production a été rapide."
+                    </p>
+                    <div class="mt-6 flex items-center space-x-4">
+                        <div class="w-10 h-10 bg-cyber-accent rounded-full flex items-center justify-center font-bold text-cyber-dark text-sm">
+                            A
+                        </div>
+                        <div>
+                            <h4 class="text-white text-xs font-bold font-display">Entrepreneur Béninois</h4>
+                            <p class="text-[10px] text-cyber-accent">Fondateur Start-up, Calavi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-24 bg-gradient-to-b from-cyber-dark to-[#0a0a0a] border-t border-white/5 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-cyber-accent font-bold text-xs tracking-widest uppercase block">Une idée de projet ?</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">Discutons de votre Transformation</h2>
+                <div class="w-16 h-1 bg-gradient-to-r from-cyber-accent to-amber-600 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Info cards (Left) -->
+                <div class="lg:col-span-5 space-y-6">
+                    <h3 class="font-display font-bold text-xl text-white">Coordonnées de l'Agence</h3>
+                    <p class="text-sm text-cyber-text leading-relaxed">
+                        N'hésitez pas à nous écrire, à nous appeler directement ou à venir échanger sur vos problématiques autour d'un café. Nous vous répondons sous 24 heures.
+                    </p>
+
+                    <div class="space-y-4">
+                        <!-- Card Name -->
+                        <div class="flex items-start space-x-4 bg-cyber-card p-5 rounded-2xl border border-white/5">
+                            <span class="text-cyber-accent text-lg mt-0.5"><i class="fa-solid fa-user-tie"></i></span>
+                            <div>
+                                <h4 class="font-bold text-white text-xs uppercase tracking-wide">Fondateur</h4>
+                                <p class="text-sm text-white mt-1">Houessou Aimé Manakel Jean-Claude</p>
+                            </div>
+                        </div>
+
+                        <!-- Card Phone / WhatsApp -->
+                        <div class="flex items-start space-x-4 bg-cyber-card p-5 rounded-2xl border border-white/5">
+                            <span class="text-emerald-500 text-lg mt-0.5"><i class="fa-brands fa-whatsapp"></i></span>
+                            <div>
+                                <h4 class="font-bold text-white text-xs uppercase tracking-wide">WhatsApp &amp; Téléphone</h4>
+                                <a href="tel:+22990036274" class="text-sm text-cyber-accent font-bold hover:underline mt-1 block">+229 90 03 62 74</a>
+                                <p class="text-[10px] text-cyber-text mt-0.5">Cliquez pour composer ou démarrer un chat.</p>
+                            </div>
+                        </div>
+
+                        <!-- Card Email -->
+                        <div class="flex items-start space-x-4 bg-cyber-card p-5 rounded-2xl border border-white/5">
+                            <span class="text-cyber-accent text-lg mt-0.5"><i class="fa-solid fa-envelope"></i></span>
+                            <div>
+                                <h4 class="font-bold text-white text-xs uppercase tracking-wide">E-mail Professionnel</h4>
+                                <a href="mailto:djaffmanakel259451@gmail.com" class="text-sm text-white font-medium hover:underline mt-1 block">djaffmanakel259451@gmail.com</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Mockup (Right) -->
+                <div class="lg:col-span-7 bg-cyber-card p-8 rounded-3xl border border-white/5 relative shadow-2xl">
+                    <form onsubmit="handleContactSubmit(event)" class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-semibold text-white uppercase tracking-wider mb-2">Votre Nom Complet</label>
+                                <input type="text" id="form-name" required class="w-full bg-cyber-dark border border-white/10 rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-cyber-accent transition-all" placeholder="Jean Dupont">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-white uppercase tracking-wider mb-2">Votre Téléphone / WhatsApp</label>
+                                <input type="text" id="form-phone" required class="w-full bg-cyber-dark border border-white/10 rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-cyber-accent transition-all" placeholder="+229 90 ...">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-white uppercase tracking-wider mb-2">Sujet de votre projet</label>
+                            <select id="form-subject" class="w-full bg-cyber-dark border border-white/10 rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-cyber-accent transition-all">
+                                <option value="Site Vitrine Premium">Création de Site Vitrine Premium</option>
+                                <option value="Boutique en ligne WhatsApp">Boutique en ligne / WhatsApp E-com</option>
+                                <option value="Portail Captif ou Dev sur Mesure">Portail Captif ou Dev sur Mesure</option>
+                                <option value="Power Apps & Dataverse">Power Apps &amp; Dataverse (Microsoft)</option>
+                                <option value="Assistance & Maintenance">Maintenance, Graphisme ou Autre</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-white uppercase tracking-wider mb-2">Détails ou description de votre besoin</label>
+                            <textarea id="form-message" rows="4" required class="w-full bg-cyber-dark border border-white/10 rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-cyber-accent transition-all" placeholder="Bonjour Aimé, je souhaite créer un site vitrine avec panier WhatsApp pour mon commerce..."></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-cyber-accent hover:bg-cyber-accentHover text-cyber-dark font-black py-4 rounded-xl transition-all uppercase text-xs tracking-wider flex items-center justify-center space-x-2 shadow-lg shadow-cyber-accent/10">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Envoyer la Demande par WhatsApp</span>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#050505] border-t border-white/5 py-12 text-sm text-cyber-text">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center border-b border-white/5 pb-8 mb-8">
+                <!-- Branding -->
+                <div class="flex items-center justify-center md:justify-start space-x-3">
+                    <div class="w-8 h-8 rounded-lg bg-cyber-accent flex items-center justify-center font-bold text-cyber-dark">
+                        <i class="fa-solid fa-bolt-lightning text-sm"></i>
+                    </div>
+                    <span class="font-display font-extrabold text-white text-base">DEV'S <span class="text-cyber-accent">TEAM</span></span>
+                </div>
+
+                <!-- Copyright or core slogan -->
+                <p class="text-center text-xs text-cyber-text">
+                    La technologie de pointe et l'architecture web d'élite à Cotonou, Bénin.
+                </p>
+
+                <!-- Contacts -->
+                <div class="text-center md:text-right text-xs space-y-1">
+                    <p class="text-white font-semibold">Houessou Aimé Manakel Jean-Claude</p>
+                    <p class="text-cyber-accent"><a href="tel:+22990036274">+229 01 90 03 62 74</a></p>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+                <p>&copy; 2026 Dev's Team. Tous droits réservés.</p>
+                <div class="flex space-x-6 text-lg">
+                    <a href="https://wa.me/2299006274" target="_blank" class="hover:text-cyber-accent transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="mailto:djaffmanakel259451@gmail.com" class="hover:text-cyber-accent transition-colors"><i class="fa-solid fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- DETAILED PROJECTS MODAL -->
+    <div id="project-modal" class="fixed inset-0 z-50 overflow-hidden hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <!-- Backdrop -->
+        <div onclick="closeProjectDetails()" class="absolute inset-0 bg-black/95 backdrop-blur-md transition-opacity"></div>
+        
+        <div class="absolute inset-y-0 right-0 max-w-full flex pl-10">
+            <div class="w-screen max-w-lg bg-cyber-card border-l border-white/5 flex flex-col shadow-2xl relative">
+                
+                <!-- Close Button -->
+                <button onclick="closeProjectDetails()" class="absolute top-6 right-6 text-cyber-text hover:text-white p-2 rounded-lg bg-cyber-dark border border-white/5 z-20">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+
+                <!-- Modal Content Scroll Area -->
+                <div class="flex-1 overflow-y-auto px-6 py-12 sm:px-8 space-y-6">
+                    <div class="aspect-video rounded-xl overflow-hidden bg-neutral-900 border border-white/5 relative">
+                        <img id="modal-img" src="" alt="Project Image" class="w-full h-full object-cover">
+                    </div>
+
+                    <div class="space-y-2">
+                        <span id="modal-tag" class="text-xs text-cyber-accent font-bold uppercase tracking-widest block"></span>
+                        <h3 id="modal-title" class="font-display font-extrabold text-2xl text-white"></h3>
+                        <p class="text-xs text-cyber-text flex items-center gap-1.5">
+                            <i class="fa-solid fa-location-dot text-cyber-accent"></i> <span id="modal-location">Cotonou, Bénin</span>
+                        </p>
+                    </div>
+
+                    <div class="w-16 h-1 bg-gradient-to-r from-cyber-accent to-amber-600 rounded-full"></div>
+
+                    <!-- Client Problematic & Solution -->
+                    <div class="space-y-3">
+                        <h4 class="font-display font-bold text-white text-sm">Description du projet :</h4>
+                        <p id="modal-desc" class="text-xs text-cyber-text leading-relaxed"></p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <h4 class="font-display font-bold text-white text-sm">Fonctionnalités Clés :</h4>
+                        <ul id="modal-features" class="list-disc list-inside text-xs text-cyber-text space-y-1"></ul>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-cyber-dark border border-white/5 space-y-2">
+                        <h4 class="text-xs font-bold text-white flex items-center gap-1.5">
+                            <i class="fa-solid fa-code text-cyber-accent"></i> Technologies mobilisées :
+                        </h4>
+                        <p id="modal-techs" class="text-[11px] text-cyber-text leading-relaxed font-mono"></p>
+                    </div>
+
+                    <div class="pt-4 border-t border-white/5">
+                        <button onclick="closeProjectDetails(); window.location.hash='#contact';" class="w-full bg-cyber-accent hover:bg-cyber-accentHover text-cyber-dark font-black py-4 rounded-xl text-center text-xs transition-all uppercase">
+                            Je souhaite un projet similaire
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION SYSTEM -->
+    <div id="toast" class="fixed bottom-24 right-6 z-50 bg-cyber-card border-l-4 border-cyber-accent text-white px-5 py-3.5 rounded-xl shadow-2xl flex items-center space-x-3 text-xs sm:text-sm font-medium transform translate-y-10 opacity-0 transition-all duration-300 max-w-sm pointer-events-none">
+        <i class="fa-solid fa-circle-check text-cyber-accent text-base"></i>
+        <span id="toast-text"></span>
+    </div>
+
+    <!-- SCRIPT OPERATIONS -->
+    <script>
+        // MOCK DATABASE FOR PROJECTS
+        const projectsDb = {
+            stream: {
+                title: "Plateforme de streaming vidéo",
+                tag: "SAAS / MEDIA STREAM",
+                image: "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&q=80&w=600",
+                desc: "Un site de streaming de pointe doté d'un tableau de bord administrateur robuste. Il permet la mise en ligne simplifiée de vidéos, la catégorisation par tags, et propose une lecture dynamique fluide et adaptative pour préserver la bande passante des mobinautes.",
+                features: [
+                    "Lecteur vidéo intégré haute définition adaptable",
+                    "Tableau de bord admin complet pour l'ajout et la suppression",
+                    "Système de lecture dynamique ultra réactif",
+                    "Ajustement automatique du format d'affichage (Responsive)"
+                ],
+                techs: "HTML, CSS, Bootstrap, PHP, MySQL, JavaScript Media API",
+                loc: "Cotonou, Bénin"
+            },
+            captive: {
+                title: "Portail Captif pour Cybercafé",
+                tag: "RÉSEAU / SÉCURITÉ WIFI",
+                image: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&q=80&w=600",
+                desc: "Un portail d'authentification et de connexion Wi-Fi automatisé. L'utilisateur se connecte, choisit son forfait temps ou données, effectue son règlement par Mobile Money (via l'intégration fluide de Kkiapay), et reçoit instantanément un code de connexion unique pour surfer sur Internet.",
+                features: [
+                    "Génération dynamique et sécurisée de codes d'accès Wi-Fi",
+                    "Paiement direct Mobile Money (MTN, Moov, Wave) via Kkiapay",
+                    "Gestion automatisée et tarification des forfaits temps/mégaoctets",
+                    "Dashboard d'administration pour suivre l'état du réseau et des ventes"
+                ],
+                techs: "HTML, CSS, PHP, MySQL, Kkiapay Gateway integration",
+                loc: "Porto-Novo / Cotonou"
+            },
+            ecom: {
+                title: "Site e-commerce & checkout WhatsApp",
+                tag: "COMMERCE / MOBILE INTEGRATION",
+                image: "https://images.unsplash.com/photo-1511556532299-8f662fc26c06?auto=format&fit=crop&q=80&w=600",
+                desc: "Une solution e-commerce optimisée pour les habitudes d'achat locales en Afrique de l'Ouest. Le client compose son panier dynamiquement sur son smartphone, remplit ses informations de livraison, et envoie sa commande directement structurée sur le numéro WhatsApp du vendeur.",
+                features: [
+                    "Catalogue produit moderne et tri par catégories",
+                    "Panier d'achat local réactif en JavaScript pur",
+                    "Tunnel de commande mobile rapide sans création obligatoire de compte",
+                    "Bouton de validation générant un texte pré-rempli pour WhatsApp"
+                ],
+                techs: "HTML5, CSS3, JavaScript ES6, Tailwind CSS, API WhatsApp Business",
+                loc: "Bénin National"
+            },
+            mapcom: {
+                title: "Site d'Entreprise : MAPCOM TECHNOLOGIE",
+                tag: "CORPORATE / VITRINE PREMIUM",
+                image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=600",
+                desc: "Création d'un site d'entreprise moderne pour MAPCOM TECHNOLOGIE, présentant ses activités technologiques majeures, son pôle de formation d'ingénieurs et ses solutions d'infrastructures. Une interface performante conçue pour rassurer et convertir les grands comptes corporatifs.",
+                features: [
+                    "Présentation complète des formations et des services techniques",
+                    "Formulaires d'inscription en ligne automatisés pour les apprenants",
+                    "Architecture ultra-rapide optimisant le score SEO Google",
+                    "Design haut de gamme aligné sur l'identité visuelle de l'entreprise"
+                ],
+                techs: "HTML5, Tailwind CSS, JavaScript ES6, Formspree & SEO tools",
+                loc: "Cotonou, Bénin"
+            },
+            academic: {
+                title: "Plateforme d'Assistance Académique",
+                tag: "SERVICE ACCADÉMIQUE / SÉLECTEUR",
+                image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&q=80&w=600",
+                desc: "Un portail web interactif de mise en relation de chercheurs ou étudiants avec des conseillers universitaires qualifiés. Idéal pour la résolution de problématiques d'analyse de données, de rédaction scientifique ou de corrections académiques.",
+                features: [
+                    "Espace personnel pour poster des problématiques spécifiques",
+                    "Mise en relation intelligente et messagerie interne de suivi",
+                    "Visualisation et validation des livrables par étapes",
+                    "Interface responsive pour tablettes et smartphones"
+                ],
+                techs: "HTML, CSS, PHP, MySQL, Bootstrap v5",
+                loc: "En Ligne"
+            },
+            power: {
+                title: "Power Apps & Dataverse Solutions",
+                tag: "MICROSOFT POWER PLATFORM",
+                image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=600",
+                desc: "Solutions d'entreprise conçues via Microsoft Power Platform. Centralisation et modélisation sécurisée de données industrielles à l'aide de Dataverse et création d'interfaces Power Apps interactives et responsives pour fluidifier les opérations internes.",
+                features: [
+                    "Création de formulaires interactifs pour la saisie de données sur le terrain",
+                    "Stockage de données robuste et sécurisé avec Microsoft Dataverse",
+                    "Automatisations et notifications automatiques d'étapes de travail",
+                    "Connexion facile et sécurisée au répertoire Active Directory"
+                ],
+                techs: "Microsoft Power Apps, Dataverse, Power Automate, Office 365",
+                loc: "Cotonou Enterprise"
+            }
+        };
+
+        // NAVIGATION HAMBURGER MOBILE MENU
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            if (menu && icon) {
+                if (menu.classList.contains('hidden')) {
+                    menu.classList.remove('hidden');
+                    icon.className = 'fa-solid fa-xmark text-2xl';
+                } else {
+                    menu.classList.add('hidden');
+                    icon.className = 'fa-solid fa-bars text-2xl';
+                }
+            }
+        }
+
+        // POP-UP DETAILED PROJECT MODALS SHOW/HIDE
+        function openProjectDetails(id) {
+            const modal = document.getElementById('project-modal');
+            const data = projectsDb[id];
+            if (!modal || !data) return;
+
+            document.getElementById('modal-img').src = data.image;
+            document.getElementById('modal-tag').textContent = data.tag;
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-location').textContent = data.loc;
+            document.getElementById('modal-desc').textContent = data.desc;
+            document.getElementById('modal-techs').textContent = data.techs;
+
+            // Render bullet points list
+            const featuresList = document.getElementById('modal-features');
+            featuresList.innerHTML = '';
+            data.features.forEach(f => {
+                const li = document.createElement('li');
+                li.textContent = f;
+                featuresList.appendChild(li);
+            });
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeProjectDetails() {
+            const modal = document.getElementById('project-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+            }
+        }
+
+        // CONTACT FORM TO WHATSAPP REDIRECT
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('form-name').value;
+            const phone = document.getElementById('form-phone').value;
+            const subject = document.getElementById('form-subject').value;
+            const message = document.getElementById('form-message').value;
+
+            let finalMsg = `Bonjour Houessou Aimé ! Je vous contacte via le portfolio de la Dev's Team.\n\n`;
+            finalMsg += `*Nom :* ${name}\n`;
+            finalMsg += `*Téléphone :* ${phone}\n`;
+            finalMsg += `*Sujet du projet :* ${subject}\n\n`;
+            finalMsg += `*Description du besoin :*\n${message}`;
+
+            const encoded = encodeURIComponent(finalMsg);
+            
+            // Redirect to the true contact WhatsApp phone +22990036274
+            const whatsappUrl = `https://wa.me/22990036274?text=${encoded}`;
+            
+            showNotification("Redirection vers WhatsApp pour envoyer votre demande...");
+            
+            setTimeout(() => {
+                window.open(whatsappUrl, '_blank');
+            }, 1500);
+        }
+
+        // TOAST NOTIFICATIONS CREATION
+        function showNotification(text) {
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toast-text');
+            if (!toast || !toastText) return;
+
+            toastText.textContent = text;
+            toast.classList.remove('translate-y-10', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-10', 'opacity-0');
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
